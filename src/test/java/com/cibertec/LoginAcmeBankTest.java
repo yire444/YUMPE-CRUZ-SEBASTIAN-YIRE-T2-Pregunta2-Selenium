@@ -1,5 +1,6 @@
 package com.cibertec;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
@@ -52,5 +53,13 @@ public class LoginAcmeBankTest {
 
         WebElement mensaje = driver.findElement(By.id("mensaje"));
         assertEquals("Todos los campos son obligatorios", mensaje.getText());
+    }
+
+    @AfterEach
+    void cerrarSesion() throws InterruptedException {
+        if (driver != null) {
+            Thread.sleep(5000);
+            driver.quit();
+        }
     }
 }
